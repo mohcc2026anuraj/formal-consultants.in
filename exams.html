@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Exam Login · FCC Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1620);--ink:light-dark(#14202c,#e7edf3);--mut:light-dark(#5a6774,#9aa8b5);--line:light-dark(#dde3ea,#24313e);--card:light-dark(#f3f6fa,#15212c);--brand:light-dark(#1d5bb8,#4f8ff0);--band:light-dark(#1d5bb8,#102a4f);--acc:#e2412b;--bad:light-dark(#c4362b,#ff7a6e)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.top{background:var(--band);color:#fff;padding:12px max(4vw,16px);display:flex;gap:10px;align-items:center;font:800 18px Archivo,sans-serif}
+.top i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--band);font-style:normal;font-size:13px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+h1,h2{font-family:Archivo,sans-serif;line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(30px,5vw,44px);font-weight:800}h2{font-size:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;font:16px "Atkinson Hyperlegible",sans-serif;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+#code{font:700 22px "Courier New",monospace;letter-spacing:2px;text-transform:uppercase}
+.btn{width:100%;margin-top:18px;font:700 17px "Atkinson Hyperlegible",sans-serif;min-height:50px;border-radius:10px;border:0;background:var(--brand);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.6}input:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--bad);font-size:15px;min-height:1.4em;margin:10px 0 0}.mut{color:var(--mut);font-size:15px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row b.k{font:700 15px "Courier New",monospace;color:var(--brand)}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;margin-top:18px}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><i>FCC</i>FCC Academy · German Exams</header>
+<main class="wrap">
+ <section class="panel">
+  <h1>Start your exam</h1>
+  <p class="mut">Enter your name and the exam code your teacher gave you. The code opens your test.</p>
+  <form id="f" autocomplete="off" novalidate>
+   <label for="nm">Full name</label><input id="nm" maxlength="80" autocomplete="name" required>
+   <label for="code">Exam code</label><input id="code" maxlength="12" placeholder="A1-XXXXX" inputmode="text" autocapitalize="characters" spellcheck="false" required>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn" id="go">Start exam →</button>
+  </form>
+ </section>
+ <section>
+  <h2>Which code do I have?</h2>
+  <div class="row"><b class="k">A1-</b><div><b>A1 Mock Exam</b><div class="mut">Hören · Lesen · Schreiben</div></div></div>
+  <div class="row"><b class="k">TC-</b><div><b>A1 Modelltest (telc format)</b><div class="mut">Full telc-style practice test</div></div></div>
+  <div class="row"><b class="k">HT-</b><div><b>A1 Hören</b><div class="mut">Listening tests · use headphones</div></div></div>
+  <div class="note">Each code works for one test. Codes are not case-sensitive. If your code doesn't work, check it with your teacher.</div>
+ </section>
+</main>
+<script>
+/* Codes are stored only as SHA-256 fingerprints, so they can't be read from the page source. */
+const MAP={"ab2555523746298801974ddb":["a1test.html","Mock Test 1"],"1456a0156f68f3c07b953375":["a1test.html","Mock Test 2"],"0b2c027a8105d0325e1c36d3":["a1test.html","Mock Test 3"],"2f47212770f2ded62250c244":["a1test.html","Mock Test 4"],"89091f38349bfea35ad2a0c7":["a1test.html","Mock Test 5"],"e153d82cb6c5216caa7d6860":["a1test.html","Mock Test 6"],"117fbd13e34ef48bfb228cfd":["a1test.html","Mock Test 7"],"6b954c53f38cee8f8674a1f7":["a1test.html","Mock Test 8"],"56a78926aa390994457d8e90":["a1test.html","Mock Test 9"],"3441a20ad2ef7cdd4aa60b7f":["a1test.html","Mock Test 10"],"1aea605699a5dbc63e3c61b6":["a1test.html","Mock Test 11"],"959a81d15d2d0f151cfd202f":["a1test.html","Mock Test 12"],"fff0ac3e1859cbe417070c20":["a1test.html","Mock Test 13"],"ef51f145feea5cdd2ff94271":["a1test.html","Mock Test 14"],"0b87deb418e3bc0c4500f11b":["a1test.html","Mock Test 15"],"8da5995598f3fa7419bc9df5":["a1test.html","Mock Test 16"],"042853a109faea5b432935dc":["a1test.html","Mock Test 17"],"bcc8efa0d559c5f4f9d71e9c":["a1test.html","Mock Test 18"],"cdafd6dc906328cd82e137e8":["a1test.html","Mock Test 19"],"c994c4655429dfa5faf50292":["a1test.html","Mock Test 20"],"2b93b7211763b57d1d532290":["a1test.html","Mock Test 21"],"1a7fe86eb509f31df327bea6":["a1test.html","Mock Test 22"],"f82027d6bed79d61390ecfca":["a1test.html","Mock Test 23"],"518be3cf15cbc2553e7f001a":["a1test.html","Mock Test 24"],"97ec22d131e6aca9ace4f9d4":["a1test.html","Mock Test 25"],"0e55b1de84a7040beba762bf":["a1test.html","Mock Test 26"],"41c7e1f241b0b332074927fb":["a1test.html","Mock Test 27"],"dbc2c2c21bf9cc4674c4e6b7":["a1test.html","Mock Test 28"],"192ef00e2954dc10d26eb0d2":["a1test.html","Mock Test 29"],"9473fdf7e9d7e6896700c883":["a1test.html","Mock Test 30"],"034017577d8aea3433f6c0e5":["a1test.html","Modelltest 1"],"ab983dc45cd611bf294f2052":["a1test.html","Modelltest 2"],"2699de61e1fd086e8e2a06cb":["a1test.html","Modelltest 3"],"c68eb7788762efdf03d68e13":["a1test.html","Modelltest 4"],"34ad27123f912aa1f792eb1b":["a1test.html","Modelltest 5"],"0f8361dbcc4a0519474ae066":["a1test.html","Modelltest 6"],"9d09fc5c587cbcbb478cc68f":["a1test.html","Modelltest 7"],"899efaaba63de9a033bd04f0":["a1test.html","Modelltest 8"],"276a8527be4502ff6abd4ce1":["a1test.html","Modelltest 9"],"4487bd904cc9504555aac6dd":["a1test.html","Modelltest 10"],"b29cc4e00cf6b7d61051b3ea":["a1test.html","Modelltest 11"],"6f79ea9c0f46bc62c2f8abc7":["a1test.html","Modelltest 12"],"da14a271e3198c14f15baefa":["a1test.html","Modelltest 13"],"c87ceea211b0daf14991ffce":["a1test.html","Modelltest 14"],"162843a9ea9378f462329d42":["a1test.html","Modelltest 15"],"d49e9e0199ac0269fde7f9a2":["a1test.html","Modelltest 16"],"2299de54a11f8591a3c3eb04":["a1test.html","Modelltest 17"],"cc582843c56b7688d5d163bc":["a1test.html","Modelltest 18"],"d2194fdd36743e18034b1814":["a1test.html","Modelltest 19"],"d36b5661ec3d4e578203e01a":["a1test.html","Modelltest 20"],"347e40cb3b85047ffbd50642":["a1test.html","Modelltest 21"],"f58496dddd51f009a532758c":["a1test.html","Modelltest 22"],"0daaa4ba0a88d1a88cf2f729":["a1test.html","Modelltest 23"],"d4940cafcce943d120aee4fb":["a1test.html","Modelltest 24"],"e827d84a07efaf8b30fe2322":["a1test.html","Modelltest 25"],"81b1148a448ece0ac01a34f7":["a1test.html","Modelltest 26"],"3fac8470027b4de786f90967":["a1test.html","Modelltest 27"],"4dffbae382ee0d7f7dcdbba0":["a1test.html","Modelltest 28"],"ba8a9010b5d1d16d66c118b5":["a1test.html","Modelltest 29"],"70541cc5be2671772496a10b":["a1test.html","Modelltest 30"],"2ae5041f67b03148d6813f52":["hoerenmock.html","Hören Intensiv 1"],"55efff2dd555fa77586a8043":["hoerenmock.html","Hören Intensiv 2"],"26a8992f3e3a2497578d5e9c":["hoerenmock.html","Hören Intensiv 3"],"ea17eab9a346324f94dc3415":["hoerenmock.html","Hören Intensiv 4"],"2e74a034c6f707bc5c4d5612":["hoerenmock.html","Hören Intensiv 5"],"3ef785e23cba19e6d2478113":["hoerenmock.html","Hören Modell A"],"15cd9a1ec1222c9d131496da":["hoerenmock.html","Hören Modell B"],"c7490db998a04dd7a5b47d72":["hoerenmock.html","Hören Modell C"]};
+async function sha(s){
+ if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ return sha256js(s);
+}
+function sha256js(s){const K=[],H=[];let n=2,c=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i==0)return 0;return 1},f=x=>(x-Math.floor(x))*4294967296|0;while(c<64){if(isP(n)){if(c<8)H[c]=f(Math.pow(n,1/2));K[c++]=f(Math.pow(n,1/3))}n++}
+ const b=unescape(encodeURIComponent(s)),w=[],L=b.length*8;for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-i%4*8);w[L>>5]|=0x80<<(24-L%32);w[((L+64>>9)<<4)+15]=L;
+ const r=(x,y)=>x>>>y|x<<32-y;for(let j=0;j<w.length;j+=16){const W=Array.from({length:16},(_,k)=>w[j+k]|0);let [a,b2,c2,d,e,f2,g,h]=H;for(let i=0;i<64;i++){if(i>15){const x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(r(x,7)^r(x,18)^x>>>3)+W[i-7]+(r(y,17)^r(y,19)^y>>>10))|0}
+ const t1=h+(r(e,6)^r(e,11)^r(e,25))+(e&f2^~e&g)+K[i]+(W[i]|0),t2=(r(a,2)^r(a,13)^r(a,22))+(a&b2^a&c2^b2&c2);h=g;g=f2;f2=e;e=d+t1|0;d=c2;c2=b2;b2=a;a=t1+t2|0}
+ [a,b2,c2,d,e,f2,g,h].forEach((v,i)=>H[i]=H[i]+v|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+const $=id=>document.getElementById(id);
+$('code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/\s/g,'')});
+$('f').onsubmit=async e=>{e.preventDefault();
+ const name=$('nm').value.trim();let code=$('code').value.trim().toUpperCase().replace(/[\s_]/g,'');
+ if(/^(A1|TC|HT)[A-Z0-9]{5}$/.test(code))code=code.slice(0,2)+'-'+code.slice(2);
+ if(!name){$('err').textContent='Please enter your full name.';$('nm').focus();return}
+ if(!code){$('err').textContent='Please enter your exam code.';$('code').focus();return}
+ $('go').disabled=true;
+ const hit=MAP[(await sha(code)).slice(0,24)];
+ if(!hit){$('err').textContent='That code is not right. Check it and try again, or ask your teacher.';$('go').disabled=false;return}
+ try{sessionStorage.setItem('fcc-exam',JSON.stringify({name,code,test:hit[1]}));localStorage.setItem('fcc-exam-name',name)}catch(x){}
+ $('go').textContent='Opening '+hit[1]+'…';
+ location.href=hit[0]+'?code='+encodeURIComponent(code)+'&name='+encodeURIComponent(name);
+};
+try{const n=localStorage.getItem('fcc-exam-name');if(n)$('nm').value=n}catch(x){}
+const q=new URLSearchParams(location.search).get('code');if(q)$('code').value=q.toUpperCase();
+</script>
+</body>
+</html>
