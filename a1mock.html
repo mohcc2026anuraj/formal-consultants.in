@@ -1302,7 +1302,7 @@ function vLogin(){
   <p class="small muted">Speaking (Sprechen) isn't included here; do that with your teacher.</p>
  </section></div>`;
   {const tbn=$('sndtest');if(tbn)tbn.onclick=async()=>{if(!('speechSynthesis' in window)){tbn.textContent='No audio on this device';return}tbn.disabled=true;tbn.textContent='▶ Playing…';await speakLines([['F','Hallo! Ich bin die Frau.'],['M','Und ich bin der Mann. Hören Sie uns gut?']],0,null);const V=await pickVoices();tbn.disabled=false;tbn.textContent='▶ Test sound again';let n=$('sndinfo');if(!n){n=document.createElement('div');n.id='sndinfo';n.className='small muted';n.style.marginTop='6px';tbn.after(n)}n.textContent=V.same?'This device has one German voice. The man uses a deeper version of it. For a real male voice, use a laptop or the Microsoft Edge browser.':'Female and male voices found on this device.';};}
-  try{const pc=sessionStorage.getItem('fcc-code')||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'');if(pc&&!$('xcode').value){$('xcode').value=pc;$('nm').focus()}}catch(e){}
+  try{const pc=sessionStorage.getItem('fcc-code')||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'');if(pc&&!$('xcode').value){$('xcode').value=pc;$('nm').focus()}const hn=decodeURIComponent((location.hash.match(/[#&]n=([^&]+)/)||[])[1]||'');if(hn&&!$('nm').value)$('nm').value=hn;}catch(e){}
   $('lf').onsubmit=async e=>{e.preventDefault();
   const name=$('nm').value.trim(),cid=$('cid').value.trim(),err=$('lerr');
   const sid=codeToSet($('xcode').value);
@@ -1376,12 +1376,13 @@ function vExam(){
 }
 let submitting=false;
 async function sendSheet(){
- if(!SHEET_URL)return false;
  const a=S.att,sc=a.scores||score(S.ans);
  const body={test:EXAM.name,name:a.name,cid:a.cid,startedAt:new Date(a.startedAt).toISOString(),submittedAt:new Date(a.submittedAt).toISOString(),autoSubmitted:!!a.autoSubmitted,
   hoeren:sc.hoeren,lesen:sc.lesen,schreiben1:sc.s1,autoTotal:sc.hoeren+sc.lesen+sc.s1,
   form:EXAM.s1.map(f=>f.label+': '+(S.ans[f.id]||'-')).join('; '),message:S.ans.s2||'',words:words(S.ans.s2),
   answers:allItems('hoeren').concat(allItems('lesen')).map(i=>i.id+'='+(S.ans[i.id]===undefined?'-':(i.ads?'ab':i.opts.length===2?'RF':'abc')[S.ans[i.id]])).join(' ')};
+ try{if(window.parent!==window){const pc=(((document.getElementById('xcode')||{}).value)||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'')).trim();window.parent.postMessage(Object.assign({type:'fcc-exam-result',code:pc,maxAuto:MAX.hoeren+MAX.lesen+MAX.s1,max:TOTAL},body),'*')}}catch(e){}
+ if(!SHEET_URL)return false;
  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return true}catch(e){return false}
 }
 async function submit(auto){
