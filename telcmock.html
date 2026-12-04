@@ -1379,6 +1379,7 @@ async function sendSheet(){
  if(!SHEET_URL)return false;
  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return true}catch(e){return false}
 }
+if(window.parent!==window){window.addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)softr\.app$/.test(h))return;if(e.data&&e.data.type==='fcc-force-submit'){try{submit(true)}catch(x){}}});window.addEventListener('blur',function(){try{window.parent.postMessage({type:'fcc-blur'},'*')}catch(x){}});['copy','cut','paste','contextmenu','dragstart','drop'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},true)});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&'cvxpsua'.indexOf((e.key||'').toLowerCase())>=0)e.preventDefault()},true);}
 async function submit(auto){
  if(submitting)return; submitting=true; clearTimeout(saveTimer);
  const sc=score(S.ans);
