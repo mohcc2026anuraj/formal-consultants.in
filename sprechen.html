@@ -95,6 +95,17 @@ const HIST='fcc-sprechen-history';const hGet=()=>{try{return JSON.parse(localSto
 const $=id=>document.getElementById(id),app=$('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const EMB=window.parent!==window;
+const hashCode=()=>{try{return decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'')||sessionStorage.getItem('fcc-code')||''}catch(e){return ''}};
+const hashName=()=>{try{return decodeURIComponent((location.hash.match(/[#&]n=([^&]+)/)||[])[1]||'')}catch(e){return ''}};
+/* in the exam app (Softr) each code is single-use there, so start fresh for a new code */
+if(EMB&&S){try{const t=codeToSet(hashCode());if(t&&t!==S.tid){S=null;localStorage.removeItem(KEY)}}catch(e){}}
+function postResult(auto){if(!EMB||!S)return;try{window.parent.postMessage({type:'fcc-exam-result',code:S.code||hashCode(),hoeren:0,lesen:0,schreiben1:0,autoTotal:0,maxAuto:15,max:15,autoSubmitted:!!auto,
+ message:summaryText(),form:'Sprechen (telc A1) - marked by the teacher, 0-15 points',answers:''},'*')}catch(e){}}
+function finishNow(auto){if(!S||S.done)return;S.done=true;S.finishedAt=Date.now();save();const h=hGet();h[S.tid]=Date.now();hSet(h);postResult(auto);render()}
+if(EMB){window.addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)softr\.app$/.test(h))return;if(e.data&&e.data.type==='fcc-force-submit'){try{finishNow(true)}catch(x){}}});
+ window.addEventListener('blur',function(){try{window.parent.postMessage({type:'fcc-blur'},'*')}catch(x){}});
+ ['copy','cut','paste','contextmenu','dragstart','drop'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},true)});}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)}
@@ -123,10 +134,10 @@ function vLogin(){
  <section><h2>How it works</h2>
  ${PARTS.map(([k,t,d],i)=>`<div class="task"><b>${t} · ${d}</b><div class="small muted">${['9 hidden cards about you. Turn one card, then answer in a full sentence.','Two themes. Turn '+DRAW.t2+' cards per theme. Ask your examiner a question with the word on the card. Then answer the examiner’s question.','Turn '+DRAW.t3+' cards. Ask your examiner politely for the thing on the card, for example „Können Sie bitte …?“'][i]}</div></div>`).join('')}
  <div class="note">Cards stay face down until you tap them. A turned card cannot be turned back or changed, even after reloading the page. After turning a card you have a short time to speak.</div></section></div>`;
- try{const pc=sessionStorage.getItem('fcc-code')||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'');if(pc&&!$('xcode').value){$('xcode').value=pc;$('nm').focus()}}catch(e){}
+ try{const pc=sessionStorage.getItem('fcc-code')||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'');if(pc&&!$('xcode').value){$('xcode').value=pc;$('nm').focus()}const hn=hashName();if(hn&&!$('nm').value)$('nm').value=hn;if(EMB){$('cid').removeAttribute('required');$('cid').placeholder='optional'}}catch(e){}
  $('lf').onsubmit=e=>{e.preventDefault();const tid=codeToSet($('xcode').value);if(!tid){$('err').textContent='That code is not right. Check it, or ask your teacher.';return}
-  if(hGet()[tid]){$('err').textContent='This Sprechen test was already done on this device. Ask your teacher.';return}
-  const n=$('nm').value.trim(),c=$('cid').value.trim();if(!n||!c){$('err').textContent='Please enter your name and candidate ID.';return}S=deal(n,c,tid);save();render()};
+  if(!EMB&&hGet()[tid]){$('err').textContent='This Sprechen test was already done on this device. Ask your teacher.';return}
+  const n=$('nm').value.trim(),c=$('cid').value.trim()||(EMB?'App':'');if(!n||!c){$('err').textContent='Please enter your name and candidate ID.';return}S=deal(n,c,tid);S.code=$('xcode').value.trim();save();render()};
 }
 function cardHTML(id,backTitle,backSub,word,hint,flipped,disabled){
  return `<button class="cardx ${flipped?'on':''} ${disabled&&!flipped?'used':''}" data-card="${id}" ${disabled||flipped?'disabled':''} aria-label="${flipped?esc(word):'Hidden card. Tap to turn.'}">
@@ -157,7 +168,7 @@ function vExam(){
  app.querySelectorAll('[data-p],[data-go]').forEach(b=>b.onclick=()=>{S.part=b.dataset.p||b.dataset.go;save();vExam();window.scrollTo(0,0)});
  app.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>flip(b));
  const f=$('fin');if(f)f.onclick=async()=>{const c=counts();const left=(S.t1.length-S.flipped.t1.length)+(DRAW.t2*2-S.flipped.t2a.length-S.flipped.t2b.length)+(DRAW.t3-S.flipped.t3.length);
-  if(await ask(left?`You still have ${left} card${left>1?'s':''} to turn. Finish anyway?`:'Finish the speaking exam?','Finish')){S.done=true;S.finishedAt=Date.now();save();const h=hGet();h[S.tid]=Date.now();hSet(h);render()}};
+  if(await ask(left?`You still have ${left} card${left>1?'s':''} to turn. Finish anyway?`:'Finish the speaking exam?','Finish')){finishNow(false)}};
 }
 let tmr=null;
 function flip(b){
