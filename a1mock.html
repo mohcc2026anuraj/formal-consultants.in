@@ -1379,7 +1379,7 @@ async function sendSheet(){
  const a=S.att,sc=a.scores||score(S.ans);
  const body={test:EXAM.name,name:a.name,cid:a.cid,startedAt:new Date(a.startedAt).toISOString(),submittedAt:new Date(a.submittedAt).toISOString(),autoSubmitted:!!a.autoSubmitted,
   hoeren:sc.hoeren,lesen:sc.lesen,schreiben1:sc.s1,autoTotal:sc.hoeren+sc.lesen+sc.s1,
-  form:EXAM.s1.map(f=>f.label+': '+(S.ans[f.id]||'-')).join('; '),message:S.ans.s2||'',words:words(S.ans.s2),
+  form:EXAM.s1.map(f=>f.label+': '+(S.ans[f.id]||'-')).join('; '),message:(S.ans.s2||'')+(window.__fccAC?'\n\n[FCC check: '+window.__fccAC+' autocorrect/suggestion/voice/paste attempt(s) blocked]':''),words:words(S.ans.s2),
   answers:allItems('hoeren').concat(allItems('lesen')).map(i=>i.id+'='+(S.ans[i.id]===undefined?'-':(i.ads?'ab':i.opts.length===2?'RF':'abc')[S.ans[i.id]])).join(' ')};
  try{if(window.parent!==window){const pc=(((document.getElementById('xcode')||{}).value)||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'')).trim();window.parent.postMessage(Object.assign({type:'fcc-exam-result',code:pc,maxAuto:MAX.hoeren+MAX.lesen+MAX.s1,max:TOTAL},body),'*')}}catch(e){}
  if(!SHEET_URL)return false;
@@ -1488,5 +1488,30 @@ if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.o
  check();
 }
 </script>
+<script>/* FCC: no autocorrect, no suggestions, no voice typing in Schreiben */
+(function(){
+var SEL='textarea[data-txt],input[data-txt]',prev=new WeakMap(),sel=new WeakMap(),lastWarn=0;window.__fccAC=0;
+function ok(t){return t&&t.matches&&t.matches(SEL)}
+function harden(){document.querySelectorAll(SEL).forEach(function(t){if(t.dataset.nac)return;t.dataset.nac='1';
+ t.setAttribute('autocorrect','off');t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');t.setAttribute('spellcheck','false');
+ t.setAttribute('data-gramm','false');t.setAttribute('data-gramm_editor','false');t.setAttribute('data-enable-grammarly','false');t.spellcheck=false;prev.set(t,t.value)})}
+new MutationObserver(harden).observe(document.documentElement,{childList:true,subtree:true});harden();
+function warn(){window.__fccAC++;var n=Date.now();if(n-lastWarn<4000)return;lastWarn=n;
+ var d=document.getElementById('fccac')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'fccac'}));
+ d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#b91c1c;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px/1.35 system-ui,sans-serif;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+ d.textContent='Autocorrect, word suggestions, voice typing and paste are not allowed. Type every word yourself. This is recorded for your teacher.';d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true},4500)}
+document.addEventListener('selectionchange',function(){var t=document.activeElement;if(ok(t))sel.set(t,[t.selectionStart,t.selectionEnd])});
+document.addEventListener('focusin',function(e){if(ok(e.target)){harden();prev.set(e.target,e.target.value)}},true);
+document.addEventListener('beforeinput',function(e){var t=e.target;if(!ok(t))return;sel.set(t,[t.selectionStart,t.selectionEnd]);var ty=e.inputType||'',d=e.data||'';
+ if(/^insertFrom|^insertReplacementText|^insertTranspose/.test(ty)||(ty==='insertText'&&(d.length>25||/\S\s+\S/.test(d)))){e.preventDefault();warn()}},true);
+document.addEventListener('input',function(e){var t=e.target;if(!ok(t))return;var o=prev.has(t)?prev.get(t):'',v=t.value;if(o===v)return;
+ var a=0,ml=Math.min(o.length,v.length);while(a<ml&&o[a]===v[a])a++;var b=0;while(b<ml-a&&o[o.length-1-b]===v[v.length-1-b])b++;
+ var rem=o.slice(a,o.length-b),ins=v.slice(a,v.length-b),s=sel.get(t)||[a,a],selected=s[1]>s[0]&&a>=s[0]&&(o.length-b)<=s[1];
+ var changedWord=rem&&ins&&/\S/.test(rem)&&!selected,bulk=ins.length>25||/\S\s+\S/.test(ins.trim());
+ if(changedWord||bulk){var keep=changedWord?(ins.match(/[\s.,!?;:]*$/)||[''])[0]:'';var nv=o.slice(0,o.length-b)+keep+o.slice(o.length-b);
+  t.value=nv;var c=o.length-b+keep.length;try{t.setSelectionRange(c,c)}catch(x){}warn()}
+ prev.set(t,t.value)},true);
+})();</script>
+
 </body>
 </html>
