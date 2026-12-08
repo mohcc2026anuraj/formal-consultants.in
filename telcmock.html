@@ -1492,20 +1492,20 @@ var SEL='textarea[data-txt],input[data-txt]',prev=new WeakMap(),sel=new WeakMap(
 function ok(t){return t&&t.matches&&t.matches(SEL)}
 function harden(){document.querySelectorAll(SEL).forEach(function(t){if(t.dataset.nac)return;t.dataset.nac='1';
  t.setAttribute('autocorrect','off');t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');t.setAttribute('spellcheck','false');
- t.setAttribute('data-gramm','false');t.setAttribute('data-gramm_editor','false');t.setAttribute('data-enable-grammarly','false');t.spellcheck=false;prev.set(t,t.value)})}
+ t.setAttribute('data-gramm','false');if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&t.tagName==='TEXTAREA'&&!(t.previousElementSibling&&t.previousElementSibling.className==='fccacn')){var n=document.createElement('div');n.className='fccacn';n.style.cssText='margin:6px 0;padding:8px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font:600 13px/1.4 system-ui,sans-serif';n.textContent='Type one letter at a time. Tapping a suggested word, swipe typing or autocorrect will be undone and reported to your teacher. Tip: turn off "Suggestions" and "Auto-correction" in your keyboard settings.';t.parentNode.insertBefore(n,t)}t.setAttribute('data-gramm_editor','false');t.setAttribute('data-enable-grammarly','false');t.spellcheck=false;prev.set(t,t.value)})}
 new MutationObserver(harden).observe(document.documentElement,{childList:true,subtree:true});harden();
 function warn(){window.__fccAC++;var n=Date.now();if(n-lastWarn<4000)return;lastWarn=n;
  var d=document.getElementById('fccac')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'fccac'}));
  d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#b91c1c;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px/1.35 system-ui,sans-serif;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)';
- d.textContent='Autocorrect, word suggestions, voice typing and paste are not allowed. Type every word yourself. This is recorded for your teacher.';d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true},4500)}
+ d.textContent='Word suggestions, autocorrect, swipe typing, voice typing and paste are not allowed. Type one letter at a time. This is recorded for your teacher.';d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true},4500)}
 document.addEventListener('selectionchange',function(){var t=document.activeElement;if(ok(t))sel.set(t,[t.selectionStart,t.selectionEnd])});
 document.addEventListener('focusin',function(e){if(ok(e.target)){harden();prev.set(e.target,e.target.value)}},true);
 document.addEventListener('beforeinput',function(e){var t=e.target;if(!ok(t))return;sel.set(t,[t.selectionStart,t.selectionEnd]);var ty=e.inputType||'',d=e.data||'';
- if(/^insertFrom|^insertReplacementText|^insertTranspose/.test(ty)||(ty==='insertText'&&(d.length>25||/\S\s+\S/.test(d)))){e.preventDefault();warn()}},true);
+ if(/^insertFrom|^insertReplacementText|^insertTranspose/.test(ty)||(ty==='insertText'&&(d.length>25||/\S\s+\S/.test(d)||(d.match(/\p{L}/gu)||[]).length>1))){e.preventDefault();warn()}},true);
 document.addEventListener('input',function(e){var t=e.target;if(!ok(t))return;var o=prev.has(t)?prev.get(t):'',v=t.value;if(o===v)return;
  var a=0,ml=Math.min(o.length,v.length);while(a<ml&&o[a]===v[a])a++;var b=0;while(b<ml-a&&o[o.length-1-b]===v[v.length-1-b])b++;
  var rem=o.slice(a,o.length-b),ins=v.slice(a,v.length-b),s=sel.get(t)||[a,a],selected=s[1]>s[0]&&a>=s[0]&&(o.length-b)<=s[1];
- var changedWord=rem&&ins&&/\S/.test(rem)&&!selected,bulk=ins.length>25||/\S\s+\S/.test(ins.trim());
+ var changedWord=rem&&ins&&/\S/.test(rem)&&!selected,bulk=ins.length>25||/\S\s+\S/.test(ins.trim())||(ins.match(/\p{L}/gu)||[]).length>1;
  if(changedWord||bulk){var keep=changedWord?(ins.match(/[\s.,!?;:]*$/)||[''])[0]:'';var nv=o.slice(0,o.length-b)+keep+o.slice(o.length-b);
   t.value=nv;var c=o.length-b+keep.length;try{t.setSelectionRange(c,c)}catch(x){}warn()}
  prev.set(t,t.value)},true);
