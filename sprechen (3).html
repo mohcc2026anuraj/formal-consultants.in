@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 Sprechen (telc-Format) | FCC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm oral-exam room; clear for nervous candidates, simple for the examiner on a call.
+   IDEA: the face-down card deck on the examiner's table.
+   PICTURE: rows of real-looking cards that flip over when tapped.
+   COLOUR and TYPE: FCC ink-blue backs with a fine pattern, white fronts, red-pencil accent; Archivo + Atkinson Hyperlegible.
+   LAYOUT: tabs for Teil 1–3, one deck per screen, card grid that wraps on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1620);--ink:light-dark(#14202c,#e7edf3);--mut:light-dark(#5a6774,#9aa8b5);--line:light-dark(#dde3ea,#24313e);--card:light-dark(#f3f6fa,#15212c);--brand:light-dark(#1d5bb8,#4f8ff0);--band:light-dark(#1d5bb8,#102a4f);--acc:#e2412b;--ok:light-dark(#17804a,#4cc285)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}h2{font-size:24px;font-weight:800}
+.top{background:var(--band);color:#fff;padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;font:800 18px Archivo,sans-serif;margin-right:auto}
+.brand i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--band);font-style:normal;font-size:14px;flex:none}
+.brand small{display:block;font:400 13px "Atkinson Hyperlegible",sans-serif;opacity:.85}
+.chip{font-size:14px;opacity:.92}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 70px}
+.muted{color:var(--mut)}.small{font-size:14px}
+.btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:10px 20px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,.cardx:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;font:16px "Atkinson Hyperlegible",sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tab{flex:1 1 150px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer;font:700 16px Archivo,sans-serif;min-height:58px}
+.tab small{display:block;font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--mut)}
+.tab[aria-current=true]{border-color:var(--brand);background:light-dark(#e3edfb,#18345c)}
+.task{border-left:4px solid var(--brand);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:0 0 18px}
+.task b{font-family:Archivo}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0 8px}
+.cardx{display:block;width:100%;position:relative;perspective:900px;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;border-radius:14px}
+.cardx[disabled]{cursor:default}
+.inner{display:block;position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.cardx.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.back{background:var(--band);color:#fff;border:3px solid light-dark(#fff,#2a4a7a);box-shadow:0 6px 0 -1px light-dark(#c9d6ea,#0a1830),0 10px 20px -8px rgba(10,30,70,.45);
+ background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px)}
+.back .lg{font:800 28px Archivo,sans-serif;letter-spacing:.5px}
+.back .th{font-size:14px;margin-top:6px;opacity:.95;line-height:1.3}
+.back .tap{position:absolute;bottom:10px;font-size:12px;opacity:.85}
+.front{transform:rotateY(180deg);background:#fff;color:#14202c;border:3px solid #14202c;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
+.front .th{position:absolute;top:10px;left:0;right:0;font-size:12px;color:#5a6774;font-weight:700}
+.front .w{font:800 clamp(20px,3.4vw,26px)/1.15 Archivo,sans-serif;overflow-wrap:anywhere}
+.front .hint{font-size:13px;color:#5a6774;margin-top:8px}
+.cardx.used:not(.on) .inner{opacity:.35}
+.timer{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.timer i{display:block;height:100%;width:0;background:var(--acc);transition:width linear}
+.status{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px}
+.navbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:30}
+.modal{position:fixed;inset:0;background:rgba(8,14,22,.55);display:grid;place-items:center;padding:16px;z-index:20}.modal .box{background:var(--bg);border-radius:16px;padding:24px;max-width:440px;width:100%}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+.cardx.fail .back{background:#7f1d1d;border-color:#fecaca}.cardx.fail{cursor:not-allowed}
+.cardx.act .front{border-color:#e2412b;box-shadow:0 0 0 4px rgba(226,65,43,.25)}
+.cdn{position:absolute;bottom:10px;left:0;right:0;font:800 24px Archivo,sans-serif;color:#e2412b}
+.okm{position:absolute;bottom:8px;right:12px;color:#17804a;font:800 26px Archivo,sans-serif}
+.actb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:light-dark(#fff4f2,#3a1712);border:2px solid #e2412b;border-radius:12px;padding:10px 14px;margin:8px 0 12px;font-size:17px}
+.actb b{font:800 22px Archivo,sans-serif;color:#e2412b}
+</style>
+</head>
+<body translate="no" class="notranslate">
+<header class="top">
+ <a class="brand" href="index.html"><i>FCC</i><span>Formal Career Consultants<small>A1 Sprechen · telc-Format</small></span></a>
+ <span class="chip" id="who"></span>
+</header>
+<main class="wrap" id="app"><p class="muted">Loading…</p></main>
+<div id="trx" hidden style="position:fixed;inset:0;z-index:99;background:#fff;color:#14202c;display:none;place-items:center;padding:24px;text-align:center;font:17px/1.5 system-ui,sans-serif"><div style="max-width:420px"><p style="font:800 24px/1.2 system-ui,sans-serif;margin:0 0 12px">Please turn off translation</p><p style="margin:0">This exam must be done in German. In Chrome: tap ⋮ → <b>Translate</b> → <b>German / Show original</b>.</p></div></div>
+<script>
+{
+/* ---------- card pools (original FCC practice material) ---------- */
+const T1=[['Name?','Wie heißen Sie?'],['Alter?','Wie alt sind Sie?'],['Land?','Woher kommen Sie?'],['Wohnort?','Wo wohnen Sie?'],['Sprachen?','Welche Sprachen sprechen Sie?'],['Beruf?','Was sind Sie von Beruf?'],['Hobby?','Was machen Sie gern?'],['Buchstabieren','Buchstabieren Sie Ihren Namen.'],['Zahl','Sagen Sie Ihre Telefonnummer oder Hausnummer.']];
+const T2O=[["Essen und Trinken", ["Frühstück", "Lieblingsessen", "Obst", "Fleisch", "Abendessen", "Getränke"]], ["Freizeit", ["Wochenende", "Kino", "Musik", "Hobby", "Freunde", "Lesen"]], ["Einkaufen", ["Supermarkt", "Preis", "Markt", "Geld", "Bäckerei", "Öffnungszeiten"]], ["Wohnen", ["Wohnung", "Miete", "Küche", "Zimmer", "Balkon", "Nachbarn"]], ["Arbeit", ["Arbeitszeit", "Kollegen", "Chef", "Pause", "Büro", "Feierabend"]], ["Familie", ["Kinder", "Eltern", "Geschwister", "Geburtstag", "Großeltern", "Hochzeit"]], ["Reisen", ["Hotel", "Zug", "Koffer", "Flugzeug", "Fahrkarte", "Urlaub"]], ["Gesundheit", ["Arzt", "Apotheke", "Schlafen", "Fieber", "Termin", "Sport"]], ["Krankenhaus", ["Arzt", "Bett", "Patient", "Besuch", "Zimmer", "Essen"]], ["Verkehr", ["Bus", "Fahrrad", "Auto", "Fahrkarte", "Haltestelle", "Taxi"]], ["Wetter", ["Sommer", "Regen", "Winter", "Sonne", "Schnee", "Jahreszeit"]], ["Deutschkurs", ["Lehrer", "Buch", "Hausaufgaben", "Prüfung", "Wörterbuch", "Unterricht"]], ["Kleidung", ["Hose", "Jacke", "Schuhe", "Farbe", "Größe", "Kleid"]], ["Feste", ["Geburtstag", "Party", "Geschenk", "Kuchen", "Gäste", "Weihnachten"]], ["Stadt", ["Bank", "Post", "Bahnhof", "Park", "Museum", "Kino"]], ["Sport", ["Fußball", "Schwimmen", "Fitnessstudio", "Joggen", "Verein", "Fahrrad"]], ["Medien", ["Handy", "Internet", "Fernsehen", "Zeitung", "Radio", "Computer"]], ["Tagesablauf", ["Aufstehen", "Frühstück", "Mittagessen", "Feierabend", "Abend", "Duschen"]], ["Altenheim", ["Oma", "Opa", "Spaziergang", "Essen", "Besuch", "Garten"]], ["Urlaub", ["Strand", "Meer", "Berge", "Hotel", "Ferien", "Foto"]], ["Pflege", ["Arbeit", "Patient", "Hilfe", "Kollegen", "Uniform", "Nachtdienst"]], ["Körper", ["Kopf", "Hand", "Bauch", "Augen", "Rücken", "Zähne"]], ["Haushalt", ["Putzen", "Kochen", "Waschen", "Küche", "Müll", "Einkaufen"]], ["Tiere", ["Hund", "Katze", "Vogel", "Pferd", "Haustier", "Zoo"]], ["Getränke", ["Wasser", "Tee", "Saft", "Milch", "Kaffee", "Bier"]], ["Natur", ["Wald", "See", "Blumen", "Baum", "Meer", "Garten"]], ["Restaurant", ["Speisekarte", "Kellner", "Rechnung", "Tisch", "Suppe", "Nachtisch"]], ["Heimat", ["Heimatland", "Stadt", "Dorf", "Muttersprache", "Familie", "Essen"]], ["Zeit", ["Uhrzeit", "Wochentag", "Wochenende", "Morgen", "Monat", "Jahr"]], ["Termine", ["Termin", "Arzt", "Uhrzeit", "Montag", "Kalender", "Geburtstag"]], ["Kontakt", ["Telefon", "E-Mail", "Handy", "Adresse", "Telefonnummer", "Brief"]], ["Lebensmittel", ["Brot", "Käse", "Fleisch", "Eier", "Reis", "Kartoffeln"]], ["Möbel", ["Bett", "Sofa", "Schrank", "Stuhl", "Lampe", "Tisch"]], ["Körperpflege", ["Seife", "Handtuch", "Zahnbürste", "Haare", "Dusche", "Creme"]], ["Freunde", ["Freund", "Freundin", "Kino", "Party", "Treffen", "Einladung"]], ["Ausflug", ["Ausflug", "Picknick", "Wandern", "Sonntag", "Bus", "Foto"]], ["Geld", ["Geld", "Bank", "Kreditkarte", "Euro", "Preis", "Kasse"]], ["Kultur", ["Musik", "Tanzen", "Theater", "Konzert", "Bild", "Film"]], ["Essen im Heim", ["Suppe", "Brot", "Tee", "Obst", "Mittagessen", "Kuchen"]], ["Hilfe", ["Polizei", "Arzt", "Telefon", "Notruf", "Krankenwagen", "Feuerwehr"]]];
+const T3O=[["Im Deutschkurs", [["das Fenster öffnen", "Bitte"], ["ein Stift", "haben möchten"], ["langsam sprechen", "Bitte"], ["das Buch", "geben"], ["ein Blatt Papier", "haben möchten"], ["die Tür schließen", "Bitte"]]], ["Im Restaurant", [["die Speisekarte", "haben möchten"], ["das Salz", "geben"], ["die Rechnung", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["ein Löffel", "haben möchten"], ["das Brot", "geben"]]], ["Im Krankenhaus", [["den Arzt rufen", "Bitte"], ["eine Decke", "haben möchten"], ["das Kissen", "geben"], ["ein Glas Wasser", "haben möchten"], ["das Fenster öffnen", "Bitte"], ["das Licht anmachen", "Bitte"]]], ["Im Altenheim", [["die Brille", "geben"], ["die Zeitung", "geben"], ["ein Tee", "haben möchten"], ["das Telefon", "geben"], ["die Tür öffnen", "Bitte"], ["den Fernseher anmachen", "Bitte"]]], ["Zu Hause", [["das Licht anmachen", "Bitte"], ["die Musik leiser machen", "Bitte"], ["die Tür schließen", "Bitte"], ["das Handy", "geben"], ["die Tasche", "geben"], ["das Fenster öffnen", "Bitte"]]], ["Am Bahnhof", [["eine Fahrkarte", "haben möchten"], ["den Koffer tragen", "Bitte"], ["ein Taxi rufen", "Bitte"], ["die Uhrzeit", "haben möchten"], ["der Fahrplan", "haben möchten"], ["eine Flasche Wasser", "haben möchten"]]], ["In der Stadt", [["den Weg zeigen", "Bitte"], ["ein Foto machen", "Bitte"], ["der Stadtplan", "haben möchten"], ["die Adresse", "geben"], ["eine Briefmarke", "haben möchten"], ["die Uhrzeit", "haben möchten"]]], ["Bei der Arbeit", [["ein Stift", "haben möchten"], ["das Telefon", "geben"], ["ein Kaffee", "haben möchten"], ["die Tür öffnen", "Bitte"], ["ein Blatt Papier", "haben möchten"], ["den Computer anmachen", "Bitte"]]], ["Im Café", [["ein Kaffee mit Milch", "haben möchten"], ["der Zucker", "geben"], ["ein Tee", "haben möchten"], ["ein Stück Kuchen", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["die Rechnung", "haben möchten"]]], ["Beim Arzt", [["ein Termin", "haben möchten"], ["das Rezept", "haben möchten"], ["ein Pflaster", "haben möchten"], ["ein Taschentuch", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["langsam sprechen", "Bitte"]]], ["Beim Einkaufen", [["ein Brot", "haben möchten"], ["eine Tüte", "haben möchten"], ["zwei Äpfel", "haben möchten"], ["eine Flasche Milch", "haben möchten"], ["mit Karte bezahlen", "Bitte"], ["ein Kilo Tomaten", "haben möchten"]]], ["Bei den Nachbarn", [["das Paket nehmen", "Bitte"], ["die Blumen gießen", "Bitte"], ["ein Ei", "haben möchten"], ["etwas Salz", "haben möchten"], ["der Schlüssel", "geben"], ["die Musik leiser machen", "Bitte"]]], ["Im Hotel", [["der Zimmerschlüssel", "haben möchten"], ["ein Handtuch", "haben möchten"], ["ein Kissen", "haben möchten"], ["das Frühstück", "haben möchten"], ["ein Taxi rufen", "Bitte"], ["das Fenster öffnen", "Bitte"]]], ["Auf der Station", [["die Handschuhe", "geben"], ["ein Glas Wasser", "haben möchten"], ["die Tür öffnen", "Bitte"], ["das Bett machen", "Bitte"], ["das Telefon", "geben"], ["den Arzt rufen", "Bitte"]]], ["Im Bus", [["das Fenster schließen", "Bitte"], ["die Tasche halten", "Bitte"], ["ein Platz", "haben möchten"], ["die Fahrkarte", "geben"], ["leiser sprechen", "Bitte"], ["die Tür öffnen", "Bitte"]]], ["Bei Freunden", [["die Jacke", "geben"], ["ein Stuhl", "haben möchten"], ["ein Glas Saft", "haben möchten"], ["das Fahrrad", "haben möchten"], ["die Telefonnummer", "geben"], ["Musik anmachen", "Bitte"]]], ["Auf dem Amt", [["ein Formular", "haben möchten"], ["ein Stift", "haben möchten"], ["der Ausweis", "geben"], ["langsam sprechen", "Bitte"], ["eine Nummer", "haben möchten"], ["die Tür öffnen", "Bitte"]]], ["Beim Essen", [["das Brot", "geben"], ["die Butter", "geben"], ["ein Messer", "haben möchten"], ["noch Suppe", "haben möchten"], ["die Milch", "geben"], ["ein Glas Wasser", "haben möchten"]]], ["In der Apotheke", [["Kopfschmerztabletten", "haben möchten"], ["ein Pflaster", "haben möchten"], ["Hustensaft", "haben möchten"], ["eine Tüte", "haben möchten"], ["Tabletten für Kinder", "haben möchten"], ["ein Glas Wasser", "haben möchten"]]], ["Beim Sport", [["der Ball", "geben"], ["eine Flasche Wasser", "haben möchten"], ["ein Handtuch", "haben möchten"], ["die Musik lauter machen", "Bitte"], ["eine Eintrittskarte", "haben möchten"], ["die Tür öffnen", "Bitte"]]]];
+/* mixed decks: each test draws Teil 2 words from 12 different themes and Teil 3 cards from 6 different situations (every card used once across the 20 tests) */
+const T2=[["Gemischte Themen", ["Frühstück", "Kellner", "Schuhe", "Obst", "Büro", "Brief"]], ["Gemischte Themen", ["Wochenende", "Stadt", "Geschenk", "Notruf", "Großeltern", "Kartoffeln"]], ["Gemischte Themen", ["Supermarkt", "Wochentag", "Bahnhof", "Kollegen", "Fahrkarte", "Tisch"]], ["Gemischte Themen", ["Wohnung", "Arzt", "Fitnessstudio", "Augen", "Termin", "Creme"]], ["Gemischte Themen", ["Arbeitszeit", "E-Mail", "Fernsehen", "Küche", "Zimmer", "Einladung"]], ["Gemischte Themen", ["Kinder", "Käse", "Mittagessen", "Pferd", "Haltestelle", "Foto"]], ["Gemischte Themen", ["Hotel", "Sofa", "Spaziergang", "Milch", "Schnee", "Kasse"]], ["Gemischte Themen", ["Arzt", "Handtuch", "Berge", "Baum", "Wörterbuch", "Film"]], ["Gemischte Themen", ["Arzt", "Freundin", "Obst", "Tisch", "Größe", "Kuchen"]], ["Gemischte Themen", ["Bus", "Picknick", "Musik", "Muttersprache", "Gäste", "Feuerwehr"]], ["Gemischte Themen", ["Sommer", "Bank", "Markt", "Morgen", "Museum", "Nachtdienst"]], ["Gemischte Themen", ["Lehrer", "Tanzen", "Küche", "Montag", "Verein", "Zähne"]], ["Gemischte Themen", ["Hose", "Brot", "Chef", "Adresse", "Radio", "Einkaufen"]], ["Gemischte Themen", ["Geburtstag", "Arzt", "Geschwister", "Eier", "Abend", "Zoo"]], ["Gemischte Themen", ["Bank", "Patient", "Koffer", "Stuhl", "Besuch", "Bier"]], ["Gemischte Themen", ["Fußball", "Hand", "Schlafen", "Haare", "Ferien", "Garten"]], ["Gemischte Themen", ["Handy", "Kochen", "Patient", "Party", "Abendessen", "Nachtisch"]], ["Gemischte Themen", ["Aufstehen", "Katze", "Auto", "Sonntag", "Freunde", "Essen"]], ["Gemischte Themen", ["Oma", "Tee", "Winter", "Euro", "Bäckerei", "Jahr"]], ["Gemischte Themen", ["Strand", "See", "Hausaufgaben", "Konzert", "Balkon", "Geburtstag"]], ["Gemischte Themen", ["Arbeit", "Zug", "Schrank", "Essen", "Kaffee", "Jahreszeit"]], ["Gemischte Themen", ["Kopf", "Apotheke", "Zahnbürste", "Hotel", "Meer", "Unterricht"]], ["Gemischte Themen", ["Putzen", "Bett", "Kino", "Fleisch", "Suppe", "Kleid"]], ["Gemischte Themen", ["Hund", "Fahrrad", "Wandern", "Hobby", "Familie", "Weihnachten"]], ["Gemischte Themen", ["Wasser", "Regen", "Kreditkarte", "Geld", "Monat", "Kino"]], ["Gemischte Themen", ["Wald", "Buch", "Theater", "Zimmer", "Kalender", "Fahrrad"]], ["Gemischte Themen", ["Speisekarte", "Jacke", "Tee", "Pause", "Telefonnummer", "Computer"]], ["Gemischte Themen", ["Heimatland", "Party", "Telefon", "Geburtstag", "Reis", "Duschen"]], ["Gemischte Themen", ["Uhrzeit", "Post", "Hilfe", "Flugzeug", "Lampe", "Garten"]], ["Gemischte Themen", ["Termin", "Schwimmen", "Bauch", "Fieber", "Dusche", "Foto"]], ["Gemischte Themen", ["Telefon", "Internet", "Waschen", "Besuch", "Treffen", "Getränke"]], ["Gemischte Themen", ["Brot", "Frühstück", "Vogel", "Fahrkarte", "Bus", "Lesen"]], ["Gemischte Themen", ["Bett", "Opa", "Saft", "Sonne", "Preis", "Öffnungszeiten"]], ["Gemischte Themen", ["Seife", "Meer", "Blumen", "Prüfung", "Bild", "Nachbarn"]], ["Gemischte Themen", ["Freund", "Lieblingsessen", "Rechnung", "Farbe", "Mittagessen", "Feierabend"]], ["Gemischte Themen", ["Ausflug", "Kino", "Dorf", "Kuchen", "Krankenwagen", "Hochzeit"]], ["Gemischte Themen", ["Geld", "Preis", "Wochenende", "Park", "Uniform", "Urlaub"]], ["Gemischte Themen", ["Musik", "Miete", "Uhrzeit", "Joggen", "Rücken", "Sport"]], ["Gemischte Themen", ["Suppe", "Kollegen", "Handy", "Zeitung", "Müll", "Essen"]], ["Gemischte Themen", ["Polizei", "Eltern", "Fleisch", "Feierabend", "Haustier", "Taxi"]]];const TH2=[["Essen und Trinken", "Restaurant", "Kleidung", "Essen im Heim", "Arbeit", "Kontakt"], ["Freizeit", "Heimat", "Feste", "Hilfe", "Familie", "Lebensmittel"], ["Einkaufen", "Zeit", "Stadt", "Pflege", "Reisen", "Möbel"], ["Wohnen", "Termine", "Sport", "Körper", "Gesundheit", "Körperpflege"], ["Arbeit", "Kontakt", "Medien", "Haushalt", "Krankenhaus", "Freunde"], ["Familie", "Lebensmittel", "Tagesablauf", "Tiere", "Verkehr", "Ausflug"], ["Reisen", "Möbel", "Altenheim", "Getränke", "Wetter", "Geld"], ["Gesundheit", "Körperpflege", "Urlaub", "Natur", "Deutschkurs", "Kultur"], ["Krankenhaus", "Freunde", "Essen und Trinken", "Restaurant", "Kleidung", "Essen im Heim"], ["Verkehr", "Ausflug", "Freizeit", "Heimat", "Feste", "Hilfe"], ["Wetter", "Geld", "Einkaufen", "Zeit", "Stadt", "Pflege"], ["Deutschkurs", "Kultur", "Wohnen", "Termine", "Sport", "Körper"], ["Kleidung", "Essen im Heim", "Arbeit", "Kontakt", "Medien", "Haushalt"], ["Feste", "Hilfe", "Familie", "Lebensmittel", "Tagesablauf", "Tiere"], ["Stadt", "Pflege", "Reisen", "Möbel", "Altenheim", "Getränke"], ["Sport", "Körper", "Gesundheit", "Körperpflege", "Urlaub", "Natur"], ["Medien", "Haushalt", "Krankenhaus", "Freunde", "Essen und Trinken", "Restaurant"], ["Tagesablauf", "Tiere", "Verkehr", "Ausflug", "Freizeit", "Heimat"], ["Altenheim", "Getränke", "Wetter", "Geld", "Einkaufen", "Zeit"], ["Urlaub", "Natur", "Deutschkurs", "Kultur", "Wohnen", "Termine"], ["Pflege", "Reisen", "Möbel", "Altenheim", "Getränke", "Wetter"], ["Körper", "Gesundheit", "Körperpflege", "Urlaub", "Natur", "Deutschkurs"], ["Haushalt", "Krankenhaus", "Freunde", "Essen und Trinken", "Restaurant", "Kleidung"], ["Tiere", "Verkehr", "Ausflug", "Freizeit", "Heimat", "Feste"], ["Getränke", "Wetter", "Geld", "Einkaufen", "Zeit", "Stadt"], ["Natur", "Deutschkurs", "Kultur", "Wohnen", "Termine", "Sport"], ["Restaurant", "Kleidung", "Essen im Heim", "Arbeit", "Kontakt", "Medien"], ["Heimat", "Feste", "Hilfe", "Familie", "Lebensmittel", "Tagesablauf"], ["Zeit", "Stadt", "Pflege", "Reisen", "Möbel", "Altenheim"], ["Termine", "Sport", "Körper", "Gesundheit", "Körperpflege", "Urlaub"], ["Kontakt", "Medien", "Haushalt", "Krankenhaus", "Freunde", "Essen und Trinken"], ["Lebensmittel", "Tagesablauf", "Tiere", "Verkehr", "Ausflug", "Freizeit"], ["Möbel", "Altenheim", "Getränke", "Wetter", "Geld", "Einkaufen"], ["Körperpflege", "Urlaub", "Natur", "Deutschkurs", "Kultur", "Wohnen"], ["Freunde", "Essen und Trinken", "Restaurant", "Kleidung", "Essen im Heim", "Arbeit"], ["Ausflug", "Freizeit", "Heimat", "Feste", "Hilfe", "Familie"], ["Geld", "Einkaufen", "Zeit", "Stadt", "Pflege", "Reisen"], ["Kultur", "Wohnen", "Termine", "Sport", "Körper", "Gesundheit"], ["Essen im Heim", "Arbeit", "Kontakt", "Medien", "Haushalt", "Krankenhaus"], ["Hilfe", "Familie", "Lebensmittel", "Tagesablauf", "Tiere", "Verkehr"]];
+const T3S=[["Verschiedene Situationen", [["das Fenster öffnen", "Bitte"], ["die Butter", "geben"], ["ein Platz", "haben möchten"], ["etwas Salz", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["eine Flasche Wasser", "haben möchten"]]], ["Verschiedene Situationen", [["die Speisekarte", "haben möchten"], ["ein Pflaster", "haben möchten"], ["ein Glas Saft", "haben möchten"], ["das Frühstück", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["die Uhrzeit", "haben möchten"]]], ["Verschiedene Situationen", [["den Arzt rufen", "Bitte"], ["eine Flasche Wasser", "haben möchten"], ["der Ausweis", "geben"], ["das Bett machen", "Bitte"], ["mit Karte bezahlen", "Bitte"], ["den Computer anmachen", "Bitte"]]], ["Verschiedene Situationen", [["die Brille", "geben"], ["ein Stift", "haben möchten"], ["ein Messer", "haben möchten"], ["die Fahrkarte", "geben"], ["der Schlüssel", "geben"], ["die Rechnung", "haben möchten"]]], ["Verschiedene Situationen", [["das Licht anmachen", "Bitte"], ["das Salz", "geben"], ["Hustensaft", "haben möchten"], ["das Fahrrad", "haben möchten"], ["ein Taxi rufen", "Bitte"], ["langsam sprechen", "Bitte"]]], ["Verschiedene Situationen", [["eine Fahrkarte", "haben möchten"], ["eine Decke", "haben möchten"], ["ein Handtuch", "haben möchten"], ["langsam sprechen", "Bitte"], ["das Telefon", "geben"], ["ein Kilo Tomaten", "haben möchten"]]], ["Verschiedene Situationen", [["den Weg zeigen", "Bitte"], ["die Zeitung", "geben"], ["langsam sprechen", "Bitte"], ["noch Suppe", "haben möchten"], ["leiser sprechen", "Bitte"], ["die Musik leiser machen", "Bitte"]]], ["Verschiedene Situationen", [["ein Stift", "haben möchten"], ["die Musik leiser machen", "Bitte"], ["die Rechnung", "haben möchten"], ["eine Tüte", "haben möchten"], ["die Telefonnummer", "geben"], ["das Fenster öffnen", "Bitte"]]], ["Verschiedene Situationen", [["ein Kaffee mit Milch", "haben möchten"], ["den Koffer tragen", "Bitte"], ["das Kissen", "geben"], ["die Musik lauter machen", "Bitte"], ["eine Nummer", "haben möchten"], ["den Arzt rufen", "Bitte"]]], ["Verschiedene Situationen", [["ein Termin", "haben möchten"], ["ein Foto machen", "Bitte"], ["ein Tee", "haben möchten"], ["das Buch", "geben"], ["die Milch", "geben"], ["die Tür öffnen", "Bitte"]]], ["Verschiedene Situationen", [["ein Brot", "haben möchten"], ["das Telefon", "geben"], ["die Tür schließen", "Bitte"], ["ein Glas Wasser", "haben möchten"], ["Tabletten für Kinder", "haben möchten"], ["Musik anmachen", "Bitte"]]], ["Verschiedene Situationen", [["das Paket nehmen", "Bitte"], ["der Zucker", "geben"], ["ein Taxi rufen", "Bitte"], ["ein Glas Wasser", "haben möchten"], ["eine Eintrittskarte", "haben möchten"], ["die Tür öffnen", "Bitte"]]], ["Verschiedene Situationen", [["der Zimmerschlüssel", "haben möchten"], ["das Rezept", "haben möchten"], ["der Stadtplan", "haben möchten"], ["das Telefon", "geben"], ["ein Blatt Papier", "haben möchten"], ["ein Glas Wasser", "haben möchten"]]], ["Verschiedene Situationen", [["die Handschuhe", "geben"], ["eine Tüte", "haben möchten"], ["ein Kaffee", "haben möchten"], ["das Handy", "geben"], ["ein Löffel", "haben möchten"], ["ein Glas Wasser", "haben möchten"]]], ["Verschiedene Situationen", [["das Fenster schließen", "Bitte"], ["die Blumen gießen", "Bitte"], ["ein Tee", "haben möchten"], ["die Uhrzeit", "haben möchten"], ["das Fenster öffnen", "Bitte"], ["die Tür öffnen", "Bitte"]]], ["Verschiedene Situationen", [["die Jacke", "geben"], ["ein Handtuch", "haben möchten"], ["ein Pflaster", "haben möchten"], ["die Adresse", "geben"], ["die Tür öffnen", "Bitte"], ["die Tür schließen", "Bitte"]]], ["Verschiedene Situationen", [["ein Formular", "haben möchten"], ["ein Glas Wasser", "haben möchten"], ["zwei Äpfel", "haben möchten"], ["die Tür öffnen", "Bitte"], ["die Tasche", "geben"], ["das Brot", "geben"]]], ["Verschiedene Situationen", [["das Brot", "geben"], ["die Tasche halten", "Bitte"], ["ein Ei", "haben möchten"], ["ein Stück Kuchen", "haben möchten"], ["der Fahrplan", "haben möchten"], ["das Licht anmachen", "Bitte"]]], ["Verschiedene Situationen", [["Kopfschmerztabletten", "haben möchten"], ["ein Stuhl", "haben möchten"], ["ein Kissen", "haben möchten"], ["ein Taschentuch", "haben möchten"], ["eine Briefmarke", "haben möchten"], ["den Fernseher anmachen", "Bitte"]]], ["Verschiedene Situationen", [["der Ball", "geben"], ["ein Stift", "haben möchten"], ["die Tür öffnen", "Bitte"], ["eine Flasche Milch", "haben möchten"], ["ein Blatt Papier", "haben möchten"], ["das Fenster öffnen", "Bitte"]]]];const SI3=[["Im Deutschkurs", "Beim Essen", "Im Bus", "Bei den Nachbarn", "Im Café", "Am Bahnhof"], ["Im Restaurant", "In der Apotheke", "Bei Freunden", "Im Hotel", "Beim Arzt", "In der Stadt"], ["Im Krankenhaus", "Beim Sport", "Auf dem Amt", "Auf der Station", "Beim Einkaufen", "Bei der Arbeit"], ["Im Altenheim", "Im Deutschkurs", "Beim Essen", "Im Bus", "Bei den Nachbarn", "Im Café"], ["Zu Hause", "Im Restaurant", "In der Apotheke", "Bei Freunden", "Im Hotel", "Beim Arzt"], ["Am Bahnhof", "Im Krankenhaus", "Beim Sport", "Auf dem Amt", "Auf der Station", "Beim Einkaufen"], ["In der Stadt", "Im Altenheim", "Im Deutschkurs", "Beim Essen", "Im Bus", "Bei den Nachbarn"], ["Bei der Arbeit", "Zu Hause", "Im Restaurant", "In der Apotheke", "Bei Freunden", "Im Hotel"], ["Im Café", "Am Bahnhof", "Im Krankenhaus", "Beim Sport", "Auf dem Amt", "Auf der Station"], ["Beim Arzt", "In der Stadt", "Im Altenheim", "Im Deutschkurs", "Beim Essen", "Im Bus"], ["Beim Einkaufen", "Bei der Arbeit", "Zu Hause", "Im Restaurant", "In der Apotheke", "Bei Freunden"], ["Bei den Nachbarn", "Im Café", "Am Bahnhof", "Im Krankenhaus", "Beim Sport", "Auf dem Amt"], ["Im Hotel", "Beim Arzt", "In der Stadt", "Im Altenheim", "Im Deutschkurs", "Beim Essen"], ["Auf der Station", "Beim Einkaufen", "Bei der Arbeit", "Zu Hause", "Im Restaurant", "In der Apotheke"], ["Im Bus", "Bei den Nachbarn", "Im Café", "Am Bahnhof", "Im Krankenhaus", "Beim Sport"], ["Bei Freunden", "Im Hotel", "Beim Arzt", "In der Stadt", "Im Altenheim", "Im Deutschkurs"], ["Auf dem Amt", "Auf der Station", "Beim Einkaufen", "Bei der Arbeit", "Zu Hause", "Im Restaurant"], ["Beim Essen", "Im Bus", "Bei den Nachbarn", "Im Café", "Am Bahnhof", "Im Krankenhaus"], ["In der Apotheke", "Bei Freunden", "Im Hotel", "Beim Arzt", "In der Stadt", "Im Altenheim"], ["Beim Sport", "Auf dem Amt", "Auf der Station", "Beim Einkaufen", "Bei der Arbeit", "Zu Hause"]];
+const deckOf=k=>T3S[k%T3S.length][1];const sitOf=k=>T3S[k%T3S.length][0];
+const TESTS=Array.from({length:20},(_,k)=>({id:'s'+(k+1),name:'Sprechen Modelltest '+(k+1),t2:[k,k+20],t3:k}));
+const DRAW={t2:2,t3:2};const PART_SECS=300;/* 5 minutes per Teil, shared by the cards that must be answered */
+const SECS_T={t1:Math.round(PART_SECS/T1.length),t2:Math.round(PART_SECS/(DRAW.t2*2)),t3:Math.round(PART_SECS/DRAW.t3)};
+const PARTS=[['t1','Teil 1','Sich vorstellen'],['t2','Teil 2','Informationen erfragen und geben'],['t3','Teil 3','Bitten formulieren']];
+const WHATSAPP='917306612344';
+/* ---------- state ---------- */
+const KEY='fcc-sprechen-v2';
+const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
+const CODEMAP={"17d3bc4a06f5fd": "s1", "3320108170ef3": "s2", "910f3c995199a": "s3", "1602ad900a8b59": "s4", "1de24e7f25c510": "s5", "1a757ff50a4a60": "s6", "13faef5bbb0836": "s7", "10f2c33698aadc": "s8", "1d8ae6ff0aa365": "s9", "1b72db4bf3a1eb": "s10", "571558ef1cd10": "s11", "1800a9746f67ea": "s12", "1c3df9e9d614c6": "s13", "1e07d51c40841b": "s14", "1acd286d7b5b65": "s15", "c6d2477fca41c": "s16", "25b155346f01b": "s17", "f10dc541a0224": "s18", "1a64fadbe02375": "s19", "6e7d3e6746835": "s20"};
+const canonCode=c=>{let s=String(c||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');if(/^sp/.test(s)&&s.length>=7)s='sp'+s.slice(s.length-5);return s.length===7?s.slice(0,2)+'-'+s.slice(2):s};
+const codeToSet=c=>CODEMAP[cyrb53('fcc-a1-2026|'+canonCode(c))];
+const HIST='fcc-sprechen-history';const hGet=()=>{try{return JSON.parse(localStorage.getItem(HIST)||'{}')}catch(e){return {}}};const hSet=v=>{try{localStorage.setItem(HIST,JSON.stringify(v))}catch(e){}};
+const $=id=>document.getElementById(id),app=$('app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(S&&!S.failed)S.failed={t1:[],t2a:[],t2b:[],t3:[]};
+const EMB=window.parent!==window;
+const hashCode=()=>{try{return decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'')||sessionStorage.getItem('fcc-code')||''}catch(e){return ''}};
+const hashName=()=>{try{return decodeURIComponent((location.hash.match(/[#&]n=([^&]+)/)||[])[1]||'')}catch(e){return ''}};
+/* in the exam app (Softr) each code is single-use there, so start fresh for a new code */
+if(EMB&&S){try{const t=codeToSet(hashCode());if(t&&t!==S.tid){S=null;localStorage.removeItem(KEY)}}catch(e){}}
+function postResult(auto){if(!EMB||!S)return;try{window.parent.postMessage({type:'fcc-exam-result',code:S.code||hashCode(),hoeren:0,lesen:0,schreiben1:0,autoTotal:0,maxAuto:15,max:15,autoSubmitted:!!auto,
+ message:summaryText(),form:'Sprechen (telc A1) - marked by the teacher, 0-15 points',answers:''},'*')}catch(e){}}
+function finishNow(auto){if(!S||S.done)return;S.done=true;S.finishedAt=Date.now();save();const h=hGet();h[S.tid]=Date.now();hSet(h);postResult(auto);render()}
+if(EMB){window.addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)softr\.app$/.test(h))return;if(e.data&&e.data.type==='fcc-force-submit'){try{finishNow(true)}catch(x){}}});
+ window.addEventListener('blur',function(){try{window.parent.postMessage({type:'fcc-blur'},'*')}catch(x){}});
+ ['copy','cut','paste','contextmenu','dragstart','drop'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},true)});}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function ask(msg,ok){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><p></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" data-x="0">Cancel</button><button class="btn" data-x="1"></button></div></div>`;m.querySelector('p').textContent=msg;m.querySelector('[data-x="1"]').textContent=ok;m.onclick=e=>{const x=e.target.dataset.x;if(x!==undefined){m.remove();res(x==='1')}};document.body.append(m)})}
+function deal(name,cid,tid){
+ const TT=TESTS.find(t=>t.id===tid)||TESTS[0];const th=TT.t2;
+ return {tid:TT.id,tname:TT.name,name,cid,startedAt:Date.now(),part:'t1',
+  t1:shuf(T1.map((_,i)=>i)),
+  t2:th.map(i=>({th:i,order:shuf(T2[i][1].map((_,k)=>k))})),
+  t3:{deck:TT.t3,order:shuf([0,1,2,3,4,5])},
+  flipped:{t1:[],t2a:[],t2b:[],t3:[]},failed:{t1:[],t2a:[],t2b:[],t3:[]},active:null,done:false};
+}
+/* ---------- views ---------- */
+function render(){
+ $('who').textContent=S?`${S.name} · ${S.cid}`:'';
+ if(!S)return vLogin(); if(S.done)return vSummary(); vExam(); window.scrollTo(0,0);
+}
+function vLogin(){
+ app.innerHTML=`<div class="grid2"><section class="panel"><h1>Sprechen A1</h1>
+ <p class="muted">Online speaking exam in the telc A1 format. Your examiner is with you on a video call. Enter your code and details to get your cards.</p>
+ <form id="lf"><label for="xcode">Exam code</label><input id="xcode" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. SP-XXXXX" style="font:700 20px/1 'Courier New',monospace;letter-spacing:2px;text-transform:uppercase"><div class="small muted" style="margin-top:4px">Your teacher gives you your personal Sprechen code.</div>
+ <label for="nm">Full name</label><input id="nm" required maxlength="80" autocomplete="name">
+ <label for="cid">Candidate ID</label><input id="cid" required maxlength="40" placeholder="e.g. FCC-014">
+ <p id="err" class="small" style="color:var(--acc)" role="alert"></p>
+ <button class="btn" style="width:100%">Get my cards</button></form></section>
+ <section><h2>How it works</h2>
+ ${PARTS.map(([k,t,d],i)=>`<div class="task"><b>${t} · ${d}</b><div class="small muted">${['9 hidden cards about you. Turn one card, then answer in a full sentence.','Two rounds with mixed themes. Turn '+DRAW.t2+' cards per round — the theme is written on each card. Ask your examiner a question with the word on the card. Then answer the examiner’s question.','Turn '+DRAW.t3+' cards. Ask your examiner politely for the thing on the card, for example „Können Sie bitte …?“'][i]}</div></div>`).join('')}
+ <div class="note">Cards stay face down until you tap them. Teil 1: turn the cards freely, no timer. Teil 2 and Teil 3 have 5 minutes each: 1 min 15 s per card in Teil 2, 2 min 30 s per card in Teil 3. After answering, tap <b>Fertig</b>. If the time runs out, the card turns back and counts as not answered, and you choose a new card.</div></section></div>`;
+ try{const pc=sessionStorage.getItem('fcc-code')||decodeURIComponent((location.hash.match(/c=([^&]+)/)||[])[1]||'');if(pc&&!$('xcode').value){$('xcode').value=pc;$('nm').focus()}const hn=hashName();if(hn&&!$('nm').value)$('nm').value=hn;if(EMB){$('cid').removeAttribute('required');$('cid').placeholder='optional'}}catch(e){}
+ $('lf').onsubmit=e=>{e.preventDefault();const tid=codeToSet($('xcode').value);if(!tid){$('err').textContent='That code is not right. Check it, or ask your teacher.';return}
+  if(!EMB&&hGet()[tid]){$('err').textContent='This Sprechen test was already done on this device. Ask your teacher.';return}
+  const n=$('nm').value.trim(),c=$('cid').value.trim()||(EMB?'App':'');if(!n||!c){$('err').textContent='Please enter your name and candidate ID.';return}S=deal(n,c,tid);S.code=$('xcode').value.trim();save();render()};
+}
+function cardHTML(id,backTitle,backSub,word,hint,_f,disabled){
+ const [key,ks]=id.split('-'),k=+ks,num=k+1,BIG=false;
+ const act=!!(S.active&&S.active.key===key&&S.active.idx===k),done=S.flipped[key].includes(k),fail=((S.failed||{})[key]||[]).includes(k);
+ const flipped=act||done,dis=key==='t1'?done:(done||fail||(!act&&(disabled||!!S.active)));
+ return `<button class="cardx ${flipped?'on':''} ${dis&&!flipped&&!fail?'used':''} ${fail?'fail':''} ${act?'act':''}" data-card="${id}" ${dis?'disabled':''} aria-label="${fail?'Zeit abgelaufen':flipped?esc(word):'Karte '+num}">
+  <span class="inner"><span class="face back">${fail?`<span class="lg" style="font-size:42px">✗</span><span class="th">Zeit abgelaufen</span>`:`<span class="lg"${BIG?' style="font-size:54px"':''}>${BIG?num:'A1'}</span><span class="th">${esc(backTitle)}</span>${backSub?`<span class="th">${esc(backSub)}</span>`:''}`}<span class="tap">${BIG||fail?'Karte '+num:'Tap to turn'}</span></span>
+  <span class="face front"><span class="th">${esc(backTitle)}</span><span class="w">${flipped?esc(word):''}</span>${flipped&&hint?`<span class="hint">${esc(hint)}</span>`:''}${act?`<span class="cdn" data-cd>…</span>`:done?`<span class="okm">✓</span>`:''}</span></span></button>`;
+}
+function actBar(){if(!S.active)return '';return `<div class="actb"><span>Karte ${S.active.idx+1} · noch <b data-cd>…</b></span><button class="btn" id="donebtn" style="background:#17804a;border-color:#17804a">Fertig – beantwortet ✓</button></div>`}
+function partBody(p){
+ if(p==='t1'){const f=S.flipped.t1;
+  return `<div class="task"><b>Teil 1 · Sich vorstellen.</b> Drehen Sie eine Karte um und stellen Sie sich vor. Sprechen Sie in ganzen Sätzen. Am Ende buchstabieren Sie Ihren Namen und sagen eine Zahl.<div class="small muted">Turn a card and tell the examiner about yourself, e.g. „Ich heiße …“, „Ich komme aus …“.</div></div>
+  <div class="status"><span class="small muted">${f.length} of ${S.t1.length} cards turned</span></div><div class="timer"><i id="tbar"></i></div><div id="actb">${actBar()}</div>
+  <div class="deck">${S.t1.map((i,k)=>cardHTML('t1-'+k,'Teil 1','Sich vorstellen',T1[i][0],T1[i][1],f.includes(k),false)).join('')}</div>`}
+ if(p==='t2'){return `<div class="timer"><i id="tbar"></i></div><div id="actb">${actBar()}</div>`+S.t2.map((r,ri)=>{const key=ri?'t2b':'t2a',f=S.flipped[key],th=T2[r.th][0],full=f.length>=DRAW.t2;
+  return `<div class="task"><b>Teil 2 · Runde ${ri+1} · Gemischte Themen.</b> Ziehen Sie ${DRAW.t2} Karten. Stellen Sie mit jedem Wort eine Frage. Ihr Prüfer / Ihre Prüferin antwortet. Dann antworten Sie auf seine / ihre Frage.<div class="small muted">Turn ${DRAW.t2} cards. Ask a question with each word, then answer the examiner\u2019s question.</div></div>
+  <div class="status"><span class="small muted">${f.length} of ${DRAW.t2} cards turned${full?' · finished':''}</span></div>
+  <div class="deck">${r.order.map((w,k)=>cardHTML(key+'-'+k,'Teil 2',th,T2[r.th][1][w],'Thema: '+TH2[r.th][w]+' · Fragen Sie mit diesem Wort.',f.includes(k),full)).join('')}</div>`}).join('<div style="height:22px"></div>')}
+ if(p==='t3'){const f=S.flipped.t3,full=f.length>=DRAW.t3,D=deckOf(S.t3.deck);
+  return `<div class="task"><b>Teil 3 · Bitten formulieren und darauf reagieren · verschiedene Situationen.</b> Die Situation steht auf der Karte. Ziehen Sie ${DRAW.t3} Karten. Formulieren Sie eine Bitte, zum Beispiel: „Können Sie bitte …?“, „Ich hätte gern …“. Reagieren Sie dann auf die Bitte Ihres Prüfers / Ihrer Prüferin.<div class="small muted">Turn ${DRAW.t3} cards and ask politely. Then react to the examiner\u2019s request.</div></div>
+  <div class="status"><span class="small muted">${f.length} of ${DRAW.t3} cards turned${full?' · finished':''}</span></div><div class="timer"><i id="tbar"></i></div><div id="actb">${actBar()}</div>
+  <div class="deck">${S.t3.order.map((w,k)=>cardHTML('t3-'+k,'Teil 3',sitOf(S.t3.deck),D[w][0],SI3[S.t3.deck][w]+' · '+(D[w][1]==='Bitte'?'Bitten Sie höflich.':'Stichwort: '+D[w][1]),f.includes(k),full)).join('')}</div>`}
+}
+function counts(){return {t1:S.flipped.t1.length+'/'+S.t1.length,t2:(S.flipped.t2a.length+S.flipped.t2b.length)+'/'+(DRAW.t2*2),t3:S.flipped.t3.length+'/'+DRAW.t3}}
+function vExam(){
+ const c=counts(),i=PARTS.findIndex(x=>x[0]===S.part);
+ app.innerHTML=`<nav class="tabs">${PARTS.map(([k,t,d])=>`<button class="tab" data-p="${k}" aria-current="${k===S.part}">${t}<small>${d} · ${c[k]}</small></button>`).join('')}</nav>
+ <div id="body">${partBody(S.part)}</div>
+ <div class="navbar">${i>0?`<button class="btn ghost" data-go="${PARTS[i-1][0]}">← ${PARTS[i-1][1]}</button>`:'<span></span>'}
+ ${i<2?`<button class="btn" data-go="${PARTS[i+1][0]}">Next: ${PARTS[i+1][1]} →</button>`:`<button class="btn" id="fin">Finish Sprechen</button>`}</div>`;
+ app.querySelectorAll('[data-p],[data-go]').forEach(b=>b.onclick=()=>{S.part=b.dataset.p||b.dataset.go;save();vExam();window.scrollTo(0,0)});
+ bindBody();
+ const f=$('fin');if(f)f.onclick=async()=>{const c=counts();const left=(S.t1.length-S.flipped.t1.length)+(DRAW.t2*2-S.flipped.t2a.length-S.flipped.t2b.length)+(DRAW.t3-S.flipped.t3.length);
+  if(await ask(left?`You still have ${left} card${left>1?'s':''} to turn. Finish anyway?`:'Finish the speaking exam?','Finish')){finishNow(false)}};
+}
+let tmr=null;
+function bindBody(){app.querySelectorAll('#body [data-card]').forEach(x=>x.onclick=()=>flip(x));const d=$('donebtn');if(d)d.onclick=doneCard;tickUI()}
+function refreshPart(anim){if(!S||S.done||!$('body'))return;const y=window.scrollY;$('body').innerHTML=partBody(S.part);bindBody();
+ const c=counts();app.querySelectorAll('.tab').forEach(t=>{const kk=t.dataset.p;t.querySelector('small').textContent=PARTS.find(x=>x[0]===kk)[2]+' · '+c[kk]});
+ if(anim){const nb=app.querySelector(`[data-card="${anim.id}"]`);if(nb){if(anim.to==='on'){nb.classList.remove('on');void nb.offsetWidth;requestAnimationFrame(()=>nb.classList.add('on'))}else{nb.classList.add('on');void nb.offsetWidth;requestAnimationFrame(()=>nb.classList.remove('on'))}}}
+ window.scrollTo(0,y)}
+function flip(b){if(!S||S.done)return;const [key,k]=b.dataset.card.split('-');const idx=+k;
+ if(S.active){if(S.active.key===key&&S.active.idx===idx)doneCard();return}
+ if(S.flipped[key].includes(idx)||S.failed[key].includes(idx))return;
+ const lim=key==='t1'?S.t1.length:key==='t3'?DRAW.t3:DRAW.t2;if(S.flipped[key].length>=lim)return;
+ if(key==='t1'){S.flipped.t1.push(idx);save();refreshPart({id:b.dataset.card,to:'on'});return}/* Teil 1: no timer, no lock */
+ const p=key.startsWith('t2')?'t2':key;S.active={key,idx,p,sec:SECS_T[p],until:Date.now()+SECS_T[p]*1000};save();
+ refreshPart({id:b.dataset.card,to:'on'});startTick()}
+function startTick(){clearInterval(tmr);tmr=setInterval(tickUI,250);tickUI()}
+function tickUI(){const bar=$('tbar');if(!S||!S.active){if(bar){bar.style.transition='none';bar.style.width='0'}return}
+ const left=S.active.until-Date.now();if(left<=0)return failCard();
+ const s=Math.ceil(left/1000);const tx=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=tx);
+ if(bar){bar.style.transition='width .25s linear';bar.style.width=(100*(1-left/(S.active.sec*1000)))+'%'}}
+function failCard(){const a=S.active;if(!a)return;clearInterval(tmr);S.failed[a.key].push(a.idx);S.active=null;save();
+ if(S.part===a.p)refreshPart({id:a.key+'-'+a.idx,to:'off'});else refreshPart();toast('Zeit abgelaufen – die Karte ist zurück. Bitte eine neue Karte wählen.')}
+function doneCard(){const a=S.active;if(!a)return;clearInterval(tmr);S.flipped[a.key].push(a.idx);S.active=null;save();refreshPart();toast('Gut gemacht ✓')}
+function summaryText(){const T=deckOf(S.t3.deck);
+ return `A1 Sprechen (telc-Format) — ${S.tname}\nName: ${S.name}\nCandidate ID: ${S.cid}\nDate: ${new Date(S.startedAt).toLocaleString()}\nTeil 1 cards: ${S.flipped.t1.map(k=>T1[S.t1[k]][0]).join(', ')||'-'}\nTeil 2 Runde 1 (${T2[S.t2[0].th][0]}): ${S.flipped.t2a.map(k=>T2[S.t2[0].th][1][S.t2[0].order[k]]).join(', ')||'-'}\nTeil 2 Runde 2 (${T2[S.t2[1].th][0]}): ${S.flipped.t2b.map(k=>T2[S.t2[1].th][1][S.t2[1].order[k]]).join(', ')||'-'}\nTeil 3 (${sitOf(S.t3.deck)}): ${S.flipped.t3.map(k=>T[S.t3.order[k]][0]).join(', ')||'-'}`+failText()}
+function failText(){const F=S.failed||{},T=deckOf(S.t3.deck),L=[];(F.t1||[]).forEach(k=>L.push(T1[S.t1[k]][0]));(F.t2a||[]).forEach(k=>L.push(T2[S.t2[0].th][1][S.t2[0].order[k]]));(F.t2b||[]).forEach(k=>L.push(T2[S.t2[1].th][1][S.t2[1].order[k]]));(F.t3||[]).forEach(k=>L.push(T[S.t3.order[k]][0]));return L.length?`\nNot answered in time (${L.length}): ${L.join(', ')}`:''}
+function vSummary(){
+ const txt=summaryText();
+ app.innerHTML=`<h1>Sprechen finished · ${esc(S.tname||'')}</h1><p class="muted">Thank you, ${esc(S.name)}. Your examiner gives your speaking score.</p>
+ <div class="panel"><pre style="white-space:pre-wrap;font:15px/1.6 'Atkinson Hyperlegible',sans-serif;margin:0" id="sum"></pre></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" id="wa" target="_blank" rel="noopener" style="background:#1f8f4e;border-color:#1f8f4e;text-decoration:none;display:inline-flex;align-items:center">Send to FCC on WhatsApp</a><button class="btn ghost" id="cp">Copy</button><button class="btn ghost" id="nw">New candidate on this device</button></div>`;
+ $('sum').textContent=txt;$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(txt);
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){toast('Select the text and copy it')}};
+ $('nw').onclick=async()=>{if(await ask('Start a new candidate on this device? The current cards will be cleared.','Start new')){S=null;try{localStorage.removeItem(KEY)}catch(e){}render()}};
+}
+if(S&&S.active&&!(typeof SCORE!=='undefined'&&SCORE)){if(Date.now()>=S.active.until){S.failed[S.active.key].push(S.active.idx);S.active=null;save()}else startTick()}
+render();
+}
+</script>
+<script>
+{const box=document.getElementById('trx');const check=()=>{const h=document.documentElement;const tr=/translated-(ltr|rtl)/.test(h.className)||h.lang&&!/^(de|en)/i.test(h.lang)||!!document.querySelector('font[style*="vertical-align"],.goog-te-banner-frame,#goog-gt-tt');box.hidden=!tr;box.style.display=tr?'grid':'none'};new MutationObserver(check).observe(document.documentElement,{attributes:true,attributeFilter:['class','lang'],childList:true,subtree:true});check();}
+</script>
+<script id="fccnoshot">(function(){if(window.__fccNS)return;window.__fccNS=1;
+var h=location.hash,g=function(k){var m=h.match(new RegExp('[#&]'+k+'=([^&]+)'));try{return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''}catch(x){return m?m[1]:''}};
+var who=[g('n'),g('c')].filter(Boolean).join(' · ')||'FCC Academy';var d=new Date();who+=' · '+d.toLocaleDateString('en-GB');
+var esc=function(s){return s.replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+var svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190"><text x="10" y="120" transform="rotate(-24 170 95)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="rgba(15,23,42,0.09)">'+esc(who)+'</text></svg>';
+var st=document.createElement('style');st.textContent='#fccwm{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-image:url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replace(/'/g,'%27')+'")}#fcccov{position:fixed;inset:0;z-index:2147483001;background:#0b2545;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font:600 18px/1.5 system-ui,sans-serif;padding:24px;cursor:pointer}#fcccov.on{display:flex}@media print{body *{display:none!important}body:after{content:"Printing is not allowed.";display:block;font:20px sans-serif;padding:40px}}';
+document.head.appendChild(st);
+var wm=document.createElement('div');wm.id='fccwm';document.body.appendChild(wm);
+var cov=document.createElement('div');cov.id='fcccov';cov.innerHTML='<div>Exam hidden<br><span style="font-weight:400;font-size:15px">Tap here to continue your exam.</span></div>';document.body.appendChild(cov);
+var msg=cov.firstChild;
+function show(t){msg.innerHTML=t;cov.classList.add('on')}
+function hide(){cov.classList.remove('on')}
+cov.addEventListener('click',hide);window.addEventListener('focus',function(){setTimeout(hide,150)});
+window.addEventListener('blur',function(){show('Exam hidden<br><span style="font-weight:400;font-size:15px">Tap here to continue your exam.</span>')});
+document.addEventListener('visibilitychange',function(){if(document.hidden)show('Exam hidden<br><span style="font-weight:400;font-size:15px">Tap here to continue your exam.</span>')});
+var last=0;function shot(){var n=Date.now();if(n-last<1500)return;last=n;
+ show('Screenshots are not allowed<br><span style="font-weight:400;font-size:15px">This was reported to your teacher. Tap here to continue.</span>');
+ try{navigator.clipboard&&navigator.clipboard.writeText('Screenshots are not allowed in FCC exams.').catch(function(){})}catch(x){}
+ try{window.parent.postMessage({type:'fcc-blur',reason:'screenshot'},'*')}catch(x){}}
+function key(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(k==='printscreen'||e.keyCode===44){e.preventDefault();shot();return}
+ if(e.metaKey&&e.shiftKey&&/^[345s]$/.test(k)){e.preventDefault();shot();return}
+ if(c&&(k==='p'||k==='s')){e.preventDefault();shot()}}
+document.addEventListener('keyup',key,true);document.addEventListener('keydown',key,true);
+window.addEventListener('beforeprint',shot);
+})();</script>
+</body>
+</html>
