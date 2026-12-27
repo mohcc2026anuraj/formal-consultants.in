@@ -25,3 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;b
 .rec{display:inline-flex;align-items:center;gap:6px;font-size:13px}.rec i{width:10px;height:10px;border-radius:50%;background:#e2412b;display:inline-block;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.25}}
 .cover{position:fixed;inset:0;z-index:70;background:rgba(11,37,69,.96);color:#fff;display:grid;place-items:center;text-align:center;padding:24px}.cover .box{max-width:460px}
 .preview{width:100%;max-width:320px;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+
+/* phones */
+@media(max-width:520px){.runbar{height:48px;gap:8px;padding:0 8px}.runbar br{display:none}.runbar>div{line-height:1.25}.runbar video{width:40px;height:40px}.runbar b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.runbar .small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.runbar .rec{font-size:0;gap:0}.runframe{top:48px;height:calc(100% - 48px)}.cover h2{font-size:20px}}
+body.running>header,body.running .top{display:none}
