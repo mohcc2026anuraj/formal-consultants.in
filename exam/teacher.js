@@ -44,7 +44,7 @@
     const { data, error } = await sb.from('attempts').select('id,code,exam_id,user_id,status,started_at,submitted_at,auto_submitted,hoeren,lesen,schreiben1,schreiben2,sprechen,max_points,violations,evidence').order('started_at', { ascending: false }).limit(500);
     if (error) { pane.innerHTML = `<p class="err">${esc(errText(error))}</p>`; return; }
     pane.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div><label for="fs">Status</label><select id="fs"><option value="">All</option><option value="submitted">To mark</option><option value="marked">Marked</option><option value="in_progress">In progress</option></select></div>
-      <div style="flex:1;min-width:200px"><label for="fq">Search name, exam or code</label><input id="fq"></div><button class="btn ghost" id="csv">Download CSV</button></div>
+      <div style="flex:1;min-width:200px"><label for="fq">Search name, exam or code</label><input id="fq"></div><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="clr" title="Frees storage space. Scores, answers and warnings are kept.">Clear old recordings…</button></div>
       <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Student</th><th>Exam</th><th>Code</th><th>Submitted</th><th>Hören</th><th>Lesen</th><th>S1</th><th>S2</th><th>Sprechen</th><th>Total</th><th>Warnings</th><th>Status</th><th></th></tr></thead><tbody id="rb"></tbody></table></div>`;
     const draw = () => {
       const st = $('fs').value, q = $('fq').value.trim().toLowerCase();
@@ -55,6 +55,21 @@
       $('rb').querySelectorAll('[data-id]').forEach((b) => { b.onclick = () => openAttempt(b.dataset.id); });
     };
     $('fs').onchange = draw; $('fq').oninput = draw; draw();
+    $('clr').onclick = async () => {
+      const d = prompt('Delete the video, audio and photos of exams submitted more than how many days ago?\nScores, answers and warnings are kept.', '30');
+      if (d === null) return; const days = Math.max(0, parseInt(d, 10) || 0);
+      const cut = Date.now() - days * 86400000;
+      const old = data.filter((a) => a.status !== 'in_progress' && a.submitted_at && new Date(a.submitted_at).getTime() < cut && (a.evidence || []).length);
+      if (!old.length) { toast('Nothing to clear.'); return; }
+      if (!confirm(`Delete the recordings of ${old.length} exam(s)? This cannot be undone.`)) return;
+      let n = 0;
+      for (const a of old) {
+        const paths = a.evidence.map((e) => e.path);
+        for (let i = 0; i < paths.length; i += 100) await sb.storage.from('evidence').remove(paths.slice(i, i + 100));
+        const { error } = await sb.from('attempts').update({ evidence: [] }).eq('id', a.id); if (!error) n++;
+      }
+      toast(`Recordings cleared for ${n} exam(s).`); viewResults();
+    };
     $('csv').onclick = () => csv('fcc-results.csv', [['Student', 'Email', 'Exam', 'Code', 'Status', 'Submitted', 'Hoeren', 'Lesen', 'Schreiben1', 'Schreiben2', 'Sprechen', 'Total', 'Max', 'Warnings']].concat(
       data.map((a) => { const s = students.find((x) => x.id === a.user_id) || {}; return [s.name, s.email, examTitle(a.exam_id), a.code, a.status, a.submitted_at || '', num(a.hoeren), num(a.lesen), num(a.schreiben1), num(a.schreiben2), num(a.sprechen), total(a), num(a.max_points), a.violations]; })));
   }
@@ -75,7 +90,7 @@
       ${a.form ? `<p class="small"><b>Form:</b> ${esc(a.form)}</p>` : ''}
       ${a.answers ? `<details><summary>Answers given</summary><pre style="white-space:pre-wrap" class="small">${esc(a.answers)}</pre></details>` : ''}
       <h3>Warnings (${a.violations})</h3>${(a.violation_log || []).length ? `<ul class="small">${a.violation_log.map((v) => `<li>${esc(fmtDate(v.t))} – ${esc(v.reason)}</li>`).join('')}</ul>` : '<p class="small muted">None.</p>'}
-      <h3>Camera photos (${ev.filter((e) => e.kind === 'photo').length}) and audio (${ev.filter((e) => e.kind === 'audio').length})</h3><div id="evd" class="small muted">Loading…</div>
+      <h3>Video recordings (${ev.filter((e) => e.kind === 'video').length}), audio (${ev.filter((e) => e.kind === 'audio').length}) and photos (${ev.filter((e) => e.kind === 'photo').length})</h3><div id="evd" class="small muted">Loading…</div>
       <p style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn red sm" id="del">Delete this attempt</button></p></div>`;
     document.body.appendChild(m);
     $('cl').onclick = () => m.remove();
@@ -98,11 +113,11 @@
       if (error) { toast(errText(error)); return; }
       toast('Attempt deleted.'); m.remove(); viewResults();
     };
-    if (!ev.length) { $('evd').textContent = 'No photos or audio were saved.'; return; }
+    if (!ev.length) { $('evd').textContent = 'No recordings were saved (or they were cleared to free space).'; return; }
     const { data: urls } = await sb.storage.from('evidence').createSignedUrls(ev.map((e) => e.path), 3600);
     const u = {}; (urls || []).forEach((x) => { if (x.signedUrl) u[x.path] = x.signedUrl; });
     $('evd').className = '';
-    $('evd').innerHTML = ev.filter((e) => e.kind === 'audio').map((e) => `<div class="small">${esc(fmtDate(e.t))}<br><audio controls preload="none" src="${esc(u[e.path] || '')}"></audio></div>`).join('') +
+    $('evd').innerHTML = ev.filter((e) => e.kind === 'video').map((e, i) => `<div class="small" style="margin:6px 0"><b>Part ${i + 1}</b> · ${esc(fmtDate(e.t))} (each part is up to 5 minutes)<br><video controls preload="metadata" playsinline style="width:100%;max-width:480px;background:#000;border-radius:8px" src="${esc(u[e.path] || '')}"></video></div>`).join('') + ev.filter((e) => e.kind === 'audio').map((e) => `<div class="small">${esc(fmtDate(e.t))}<br><audio controls preload="none" src="${esc(u[e.path] || '')}"></audio></div>`).join('') +
       `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${ev.filter((e) => e.kind === 'photo').map((e) => `<a href="${esc(u[e.path] || '#')}" target="_blank" rel="noopener"><img src="${esc(u[e.path] || '')}" alt="Camera photo ${esc(fmtDate(e.t))}" title="${esc(fmtDate(e.t))}" loading="lazy" style="width:150px;border-radius:8px"></a>`).join('')}</div>`;
   }
 
