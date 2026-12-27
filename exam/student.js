@@ -55,7 +55,7 @@
     </section><section class="panel"><h2>How it works</h2><ol>
       <li>Log in with the email you gave FCC Academy.</li>
       <li>Your teacher gives you an exam code. It appears under <b>My exams</b>.</li>
-      <li>Use a laptop or computer with a camera and microphone. The exam runs in full screen and the camera takes photos during the exam.</li>
+      <li>Use a laptop, or a phone or tablet with a front camera and microphone. The exam runs in full screen and the camera takes photos during the exam.</li>
       <li>Do not leave the exam screen. After ${MAX_VIOLATIONS} warnings the exam is submitted automatically.</li></ol></section></div>`;
     $('sw').onclick = (e) => { e.preventDefault(); viewLogin(signup ? '' : 'signup'); };
     if ($('fg')) $('fg').onclick = async (e) => {
@@ -143,6 +143,11 @@
 
   /* ---------------- pre-exam check ---------------- */
   let stream = null;
+  const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  // keep the screen on during the exam (a phone that goes dark counts as leaving)
+  let wake = null;
+  async function keepAwake() { try { if (R && !R.done && 'wakeLock' in navigator && !wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) { wake = null; } }
+  function goFull() { const d = document.documentElement; const f = d.requestFullscreen || d.webkitRequestFullscreen; if (!f) return Promise.resolve(); try { return Promise.resolve(f.call(d)).catch(() => {}); } catch (e) { return Promise.resolve(); } }
   async function preCheck(code) {
     const m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="pct"><h2 id="pct">Before you start</h2>
@@ -150,7 +155,7 @@
       <li>The exam opens in <b>full screen</b>. Do not leave it, switch tabs or open other programs.</li>
       <li>Photos are taken during the exam${audioMode === 'off' ? '' : ' and your voice is recorded' + (audioMode === 'sprechen' ? ' in the speaking exam' : '')}. Your teacher can see them.</li>
       <li>Every time you leave the exam you get a warning. After <b>${MAX_VIOLATIONS} warnings</b> your exam is <b>submitted automatically</b>.</li>
-      <li>Phones, books, translators and other people are not allowed.</li></ol>
+      <li>Other phones, books, translators and other people are not allowed.</li>${IS_PHONE ? '<li><b>On a phone:</b> charge it or plug it in, turn on <b>Do Not Disturb</b> (a call or notification counts as leaving the exam), hold it upright, and use headphones for the listening part.</li>' : ''}</ol>
       <video id="pv" class="preview" autoplay muted playsinline></video>
       <p id="cm" class="small muted">Starting camera and microphone…</p>
       <label style="font-weight:400"><input type="checkbox" id="agree" style="width:auto"> I have read the rules and I agree.</label>
@@ -162,7 +167,7 @@
     const check = () => { $('go').disabled = !(camOk && $('agree').checked); };
     $('agree').onchange = check;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: true });
       $('pv').srcObject = stream; camOk = true; $('cm').className = 'small ok'; $('cm').textContent = 'Camera and microphone are working.';
     } catch (e) {
       $('cm').className = 'small err';
@@ -171,7 +176,7 @@
     check();
     $('go').onclick = async () => {
       $('go').disabled = true;
-      try { await document.documentElement.requestFullscreen(); } catch (e) { /* some browsers refuse; violations still apply */ }
+      await goFull(); /* iPhone has no full screen; the other checks still apply */
       const { data, error } = await sb.rpc('start_attempt', { p_code: code });
       if (error) { $('go').disabled = false; try { await document.exitFullscreen(); } catch (x) {} toast(errText(error), 6000); return; }
       m.remove(); run(data);
@@ -203,12 +208,15 @@
     ['copy', 'cut', 'paste', 'contextmenu'].forEach((t) => document.addEventListener(t, block, true));
     R.timers.push(setTimeout(snap, 3000), setInterval(snap, PHOTO_EVERY_MS));
     if (audioMode === 'all' || (audioMode === 'sprechen' && info.kind === 'sprechen')) startAudio();
+    // not recording: close the microphone, so phones play the listening audio at full volume
+    else if (stream) stream.getAudioTracks().forEach((t) => { try { t.stop(); stream.removeTrack(t); } catch (e) {} });
     if (stream) stream.getVideoTracks().forEach((t) => { t.onended = () => violation('Camera was turned off'); });
+    keepAwake();
     if (resumed) setTimeout(() => violation('The exam page was reloaded or reopened'), 1500);
   }
   const block = (e) => { if (R && !R.done) e.preventDefault(); };
   const onUnload = (e) => { if (R && !R.done) { e.preventDefault(); e.returnValue = ''; } };
-  const onVis = () => { if (document.hidden) violation('You left the exam window or switched tabs'); };
+  const onVis = () => { if (document.hidden) violation('You left the exam window or switched tabs'); else keepAwake(); };
   const onFs = () => { if (!document.fullscreenElement) violation('You left full screen'); };
   function onBlur() { setTimeout(() => { if (R && !R.done && !document.hasFocus()) violation('You clicked outside the exam'); }, 400); }
 
@@ -229,7 +237,7 @@
     if (R.v >= MAX_VIOLATIONS) return forceSubmit(reason);
     cover(`<h2>Warning ${R.v} of ${MAX_VIOLATIONS - 1}</h2><p>${esc(reason)}.</p><p>This has been recorded and your teacher can see it. Stay on the exam screen until you submit. ${MAX_VIOLATIONS - R.v === 1 ? '<b>One more warning and your exam is submitted automatically.</b>' : ''}</p>
       <button class="btn" id="back">Return to exam</button>`);
-    $('back').onclick = async () => { $('cov').remove(); try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (x) {} R.lastV = Date.now(); R.frame.focus(); };
+    $('back').onclick = async () => { $('cov').remove(); if (!document.fullscreenElement) await goFull(); keepAwake(); R.lastV = Date.now(); R.frame.focus(); };
   }
   function cover(html) { let c = $('cov'); if (!c) { c = document.createElement('div'); c.id = 'cov'; c.className = 'cover'; c.setAttribute('role', 'alertdialog'); document.body.appendChild(c); } c.innerHTML = `<div class="box">${html}</div>`; }
 
@@ -258,7 +266,7 @@
     window.removeEventListener('message', onMsg); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('blur', onBlur);
     document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('beforeunload', onUnload);
     ['copy', 'cut', 'paste', 'contextmenu'].forEach((t) => document.removeEventListener(t, block, true));
-    stopStream(); try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) {}
+    stopStream(); try { wake && wake.release(); } catch (e) {} wake = null; try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) {}
     document.body.classList.remove('running'); $('dis').hidden = false;
     $('cov')?.remove(); R = null;
     if (err) {
