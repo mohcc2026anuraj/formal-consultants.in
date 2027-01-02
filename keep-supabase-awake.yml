@@ -1,0 +1,28 @@
+name: Keep exam database awake
+
+# The free Supabase plan pauses a project after 7 days without activity.
+# This job asks the FCC Exam Centre database a small question every 3 days
+# so it stays awake. It uses only the public (publishable) key, the same one
+# that is already in exam/config.js. No secret key is needed.
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'   # every 3 days, 03:17 UTC (08:47 India time)
+  workflow_dispatch:          # lets you run it by hand: Actions tab -> Run workflow
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: https://rjwskbqfcvpnlmmottls.supabase.co
+          KEY: sb_publishable_mHbZNR9tcblg2BZE3QMNMg_6YVjPAMc
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/exams?select=id&limit=1" -H "apikey: $KEY")
+          echo "Database answered: $code"
+          curl -s -o /dev/null -w 'Login service answered: %{http_code}\n' "$URL/auth/v1/health" -H "apikey: $KEY"
+          if [ "$code" != "200" ]; then
+            echo "The database did not answer normally. Open https://supabase.com/dashboard and check if the project is paused."
+            exit 1
+          fi
